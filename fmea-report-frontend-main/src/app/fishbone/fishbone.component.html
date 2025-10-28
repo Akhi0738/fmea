@@ -1,0 +1,13 @@
+<!-- <h2>Upload Fishbone Diagram</h2> -->
+
+<!-- Show only if NOT uploaded -->
+<div *ngIf="!hasUploaded">
+  <input type="file" (change)="onFileSelected($event)">
+  <button (click)="onUpload()">Upload</button>
+</div>
+
+<!-- Show uploaded image -->
+<div *ngIf="imageUrl">
+  <h3>Latest Uploaded Diagram:</h3>
+  <img [src]="imageUrl" alt="Fishbone Diagram" style="max-width: 700px; border: 1px solid #ccc;">
+</div>

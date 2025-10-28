@@ -1,0 +1,61 @@
+<!-- component.html -->
+
+<div class="p-grid p-mt-2">
+    <div class="p-col-2">
+    </div>
+    <div class="p-col-8">
+        <p-panel header="Risk Priority Number (Over period)">
+        <div class="chart-container">
+            <p-chart type="bar" [data]="periodicData" [options]="periodicBarChartOptions"></p-chart>
+        </div>
+        </p-panel>
+    </div>
+    
+    <div class="p-col-2">
+    </div>
+</div>
+
+<div class="p-grid p-mt-2">
+    <div class="p-col-2">
+    </div>
+    <div class="p-col-8">
+        <p-panel header="High Occurence Risk >7">
+        <div class="chart-container">
+            <p-chart type="bar" [data]="highOccurenceData" [options]="periodicBarChartOptions"></p-chart>
+        </div>
+        </p-panel>
+    </div>
+    
+    <div class="p-col-2">
+    </div>
+</div>
+
+<div class="p-grid p-mt-2">
+    <div class="p-col-2">
+    </div>
+    <div class="p-col-8">
+        <p-panel header="Low Detection Risk >7">
+        <div class="chart-container">
+            <p-chart type="bar" [data]="lowDetectionData" [options]="periodicBarChartOptions"></p-chart>
+        </div>
+        </p-panel>
+    </div>
+    
+    <div class="p-col-2">
+    </div>
+</div>
+
+<div class="p-grid p-mt-2">
+    <div class="p-col-2">
+    </div>
+    <div class="p-col-8">
+        <p-panel header="RPN >150 ">
+        <div class="chart-container">
+            <p-chart type="bar" [data]="categoryStackedData" [options]="categoryStackOptions"></p-chart>
+        </div>
+        </p-panel>
+    </div>
+    
+    <div class="p-col-2">
+    </div>
+</div>

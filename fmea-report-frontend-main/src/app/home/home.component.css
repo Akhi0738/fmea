@@ -1,0 +1,9 @@
+.p-dialog .p-fluid .p-field {
+    margin-bottom: 1em;
+  }
+  
+  .p-dialog .p-error {
+    color: red;
+    font-size: 0.75em;
+  }
+  

@@ -1,0 +1,17 @@
+<div *ngFor="let category of getCategories()">
+
+    <div class="p-grid p-mt-2">
+        <div class="p-col-2">
+        </div>
+          <div class="p-col-8">
+            <p-panel [header]=category>
+              <div class="chart-container">
+                <p-chart type="bar" [data]="categoryData[category]" [options]="categoryOptions"></p-chart>
+              </div>
+            </p-panel>
+          </div>
+          <div class="p-col-2">
+          </div>
+      </div>
+  </div>
+  

@@ -1,0 +1,82 @@
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.min.css";
+@import "primeicons/primeicons.css";
+
+.report-table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .report-table th,
+  .report-table td {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+
+  .report-table th {
+    background-color: #f2f2f2;
+  }
+
+
+/* app.component.css */
+.p-dialog .p-fluid .p-field {
+  margin-bottom: 1em;
+}
+
+.p-dialog .p-error {
+  color: red;
+  font-size: 0.75em;
+}
+
+.required {
+  color: red;
+  margin-left: 2px;
+}
+
+.p-error {
+  color: #f44336;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.sortable-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.sort-button {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+}
+
+.sort-button:hover {
+  background-color: #f5f5f5;
+}
+
+.sort-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.sort-button i {
+  font-size: 14px;
+  color: #666;
+  display: block;
+  line-height: 1;
+}
+
+::ng-deep .p-sortable-column-icon {
+  display: none;
+}

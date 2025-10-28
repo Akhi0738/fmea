@@ -1,0 +1,187 @@
+<div class="p-d-flex p-jc-between p-mb-3 p-mt-3">
+  <div class="p-d-flex p-jc-start">
+    <button type="button" pButton icon="pi pi-plus" label="Add New Failure Mode" (click)="showDialog()" class="p-button-success p-mr-2 jc-end"></button>
+    <!-- <div class="p-inputgroup p-mb-4">
+      <input type="text" pInputText [(ngModel)]="newColumnName" placeholder="Enter column name" />
+      <button pButton type="button" label="Add Column" icon="pi pi-plus" (click)="addColumn()"></button>
+    </div> -->
+  </div>
+  <div class="p-d-flex p-jc-end">
+    <input #fileInput type="file" (change)="onFileChange($event)" accept=".csv" style="display: none;">
+    <button type="button" pButton icon="pi pi-file-import" label="Import CSV" (click)="openFileDialog()" class="p-button p-mr-2 jc-end"></button>
+    <button type="button" pButton icon="pi pi-file-export" label="Download CSV" (click)="downloadCSV()" class="p-button p-mr-2 jc-end"></button>  
+  </div>
+</div>
+<p-confirmDialog header="Confirmation" icon="pi pi-exclamation-triangle"></p-confirmDialog>
+<div class="p-grid block p-mt-3">
+    <!-- <div class="p-col"> -->
+      <p-table 
+          [value]="items" 
+          [paginator]="true" 
+          [rows]="5" 
+          selectionMode="single" 
+          [(selection)]="selectedItem" 
+          (onRowSelect)="onRowSelect($event)" 
+          [sortField]="'risk_priority_number'" 
+          [sortOrder]="-1"
+          [sortMode]="'single'"
+          class="report-table">
+        <!-- <p-table [value]="items" [paginator]="true" [rows]="10" [scrollable]="true" selectionMode="single" [(selection)]="selectedItem" scrollHeight="1000px" (onRowSelect)="onRowSelect($event)" class="report-table"> -->
+      <ng-template pTemplate="header">
+          <tr>
+            <th>Cost Component</th>
+            <th>Potential Failure Mode</th>
+            <th>Potential Failure Causes</th>
+            <th>Failure Effect</th>
+            <th>Category</th>
+            <th>Remarks</th>
+            <th>Tool</th>
+            <th>Current Controls</th>
+            <th>
+              <div class="sortable-header">
+                <span>Risk Priority Number</span>
+                <button pSortableColumn="risk_priority_number" class="sort-button">
+                  <i class="pi pi-sort"></i>
+                </button>
+              </div>
+            </th>
+            <th>Severity</th>
+            <th>Occurrence Score</th>
+            <th>Detection Score</th>
+            <th>Detection Parameter1</th>
+            <!-- <th>Actions</th> -->
+          </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-item>
+        <tr [pSelectableRow]="item">
+          <td>{{item.cost_component}}</td>
+          <td>{{item.potential_failure_mode}}</td>
+          <td>{{item.potential_failure_causes}}</td>
+          <td>{{item.failure_effect}}</td>
+          <td>{{item.category}}</td>
+          <td>{{item.remarks}}</td>
+          <td>{{item.tool}}</td>
+          <td>{{item.current_controls}}</td>
+          <td>{{item.risk_priority_number}}</td>
+          <td>{{item.severity}}</td>
+          <td>{{item.occurrence_score}}</td>
+          <td>{{item.detection_score}}</td>
+          <td>{{item.detection_parameter1}}</td>
+          
+            <!-- <button pButton type="button" icon="pi pi-pencil" class="p-button-warning"></button> -->
+            <!-- <button pButton type="button" icon="pi pi-trash" class="p-button-danger" (click)="delete(item)"></button> -->
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="paginatorleft" let-options>
+        <p-button icon="pi pi-refresh" label="Refresh"></p-button>
+        <!-- <p-button icon="pi pi-refresh" (click)="loadData($event)" label="Refresh"></p-button> -->
+      </ng-template>
+  </p-table>
+<!-- </div> -->
+</div>
+
+
+<p-dialog header="Input Form" [(visible)]="displayDialog" (onHide)="clearForm()" [modal]="true" [responsive]="true" [style]="{width: '40vw'}">
+  <form [formGroup]="form" (ngSubmit)="submitForm()">
+    <div class="p-fluid p-grid">
+      <!-- First section with 6 inputs -->
+      <div class="p-col-12 p-md-6">
+        <div class="p-field">
+          <label for="cost_component">Cost Component <span class="required">*</span></label>
+          <input pInputText id="cost_component" formControlName="cost_component" />
+          <div *ngIf="form.controls['cost_component'].invalid && form.controls['cost_component'].touched" class="p-error">
+            This field is required
+          </div>
+        </div>
+        <div class="p-field">
+          <label for="potential_failure_mode">Potential Failure Mode</label>
+          <input pInputText id="potential_failure_mode" formControlName="potential_failure_mode" />
+        </div>
+        <div class="p-field">
+          <label for="potential_failure_causes">Potential Failure Causes</label>
+          <input pInputText id="potential_failure_causes" formControlName="potential_failure_causes" />
+        </div>
+        <div class="p-field">
+          <label for="failure_effect">Failure Effect</label>
+          <input pInputText id="failure_effect" formControlName="failure_effect" />
+        </div>
+        <div class="p-field">
+          <label for="category">Category <span class="required">*</span></label>
+          <p-dropdown id="category" formControlName="category" [options]="categoryOptions"></p-dropdown>
+          <div *ngIf="form.controls['category'].invalid && form.controls['category'].touched" class="p-error">
+            This field is required
+          </div>
+        </div>
+
+        <div class="p-field">
+          <label for="remarks">Remarks</label>
+          <input pInputText id="remarks" formControlName="remarks" />
+          <div *ngIf="form.get('remarks')?.errors?.['rootCauseRequired']" class="p-error">
+            Remarks is required when Risk Priority Number is changed
+          </div>
+        </div>
+        <div class="p-field">
+          <label for="tool">Tool</label>
+          <input pInputText id="tool" formControlName="tool" />
+          <!-- <div *ngIf="form.controls['tool'].invalid && form.controls['tool'].touched" class="p-error">
+            This field is required
+          </div> -->
+        </div>
+      </div>
+      <!-- Second section with 7 inputs -->
+      <div class="p-col-12 p-md-6">
+        <div class="p-field">
+          <label for="current_controls">Current Controls</label>
+          <input pInputText id="current_controls" formControlName="current_controls" />
+        </div>
+        <div class="p-field">
+          <label for="risk_priority_number">RPN (Risk Priority Number) <span class="required"></span></label>
+          <input pInputText id="risk_priority_number" formControlName="risk_priority_number" type="number" readonly/>
+          <div *ngIf="form.get('risk_priority_number')?.invalid && form.get('risk_priority_number')?.touched" class="p-error">
+            This field is required
+          </div>
+        </div>
+        <div class="p-field">
+          <label for="severity">Severity (X) <span class="required">*</span></label>
+          <p-dropdown id="severity" formControlName="severity" [options]=[1,2,3,4,5,6,7,8,9,10] (input)="calculateRPN()"></p-dropdown>
+          <div *ngIf="form.controls['severity'].invalid && form.controls['severity'].touched" class="p-error">
+            This field is required
+          </div>
+        </div>
+        <div class="p-field">
+          <label for="occurrence_score">Occurrence Score (Y) <span class="required">*</span></label>
+          <p-dropdown id="occurrence_score" formControlName="occurrence_score" [options]=[1,2,3,4,5,6,7,8,9,10] (input)="calculateRPN()"></p-dropdown>
+          <div *ngIf="form.controls['occurrence_score'].invalid && form.controls['occurrence_score'].touched" class="p-error">
+            This field is required
+          </div>
+        </div>
+        <div class="p-field">
+          <label for="detection_score">Detection Score (Z) <span class="required">*</span></label>
+          <p-dropdown id="detection_score" formControlName="detection_score" [options]=[1,2,3,4,5,6,7,8,9,10] (input)="calculateRPN()"></p-dropdown>
+          <div *ngIf="form.controls['detection_score'].invalid && form.controls['detection_score'].touched" class="p-error">
+            This field is required
+          </div>
+        </div>
+        <div class="p-field">
+          <label for="detection_parameter1">Detection Parameter1</label>
+          <input pInputText id="detection_parameter1" formControlName="detection_parameter1" />
+        </div>     
+      </div>
+    </div>
+
+      <p-footer class="p-mt-3">
+        <button pButton type="submit" label="Submit" 
+          [disabled]="!form.get('cost_component')?.valid || 
+                     !form.get('category')?.valid || 
+                     !form.get('risk_priority_number')?.valid || 
+                     !form.get('severity')?.valid || 
+                     !form.get('occurrence_score')?.valid || 
+                     !form.get('detection_score')?.valid || 
+                     (form.errors?.['scoresChanged'] && !form.get('remarks')?.value)" 
+          style="margin: 10px"></button>
+        <button pButton type="button" label="Cancel" (click)="displayDialog=false;this.form.reset();" style="margin: 10px"></button>
+      </p-footer>
+   
+  </form>
+</p-dialog>
+<p-toast position="top-right"></p-toast>
